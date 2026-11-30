@@ -1,32 +1,32 @@
-\# LandTiger Tetris
+﻿# LandTiger Tetris
 
 
 
-!\[Language](https://img.shields.io/badge/Language-C-blue)
+![Language](https://img.shields.io/badge/Language-C-blue)
 
-!\[Architecture](https://img.shields.io/badge/Architecture-ARM%20Cortex--M3-red)
+![Architecture](https://img.shields.io/badge/Architecture-ARM%20Cortex--M3-red)
 
-!\[MCU](https://img.shields.io/badge/MCU-LPC1768-orange)
+![MCU](https://img.shields.io/badge/MCU-LPC1768-orange)
 
-!\[IDE](https://img.shields.io/badge/IDE-Keil%20uVision-green)
+![IDE](https://img.shields.io/badge/IDE-Keil%20uVision-green)
 
-!\[Platform](https://img.shields.io/badge/Platform-LandTiger-lightgrey)
-
-
-
-\[English](#english) | \[Italiano](#italiano)
+![Platform](https://img.shields.io/badge/Platform-LandTiger-lightgrey)
 
 
 
-\---
+[English](#english) | [Italiano](#italiano)
 
 
 
-\## English
+---
 
 
 
-\### Overview
+## English
+
+
+
+### Overview
 
 
 
@@ -46,39 +46,39 @@ Development and testing were performed using the LandTiger emulator within Keil 
 
 
 
-\### Features
+### Features
 
 
 
-\- 20 × 10 playing field
+- 20 × 10 playing field
 
-\- Seven standard tetromino shapes
+- Seven standard tetromino shapes
 
-\- Pseudorandom tetromino generation
+- Pseudorandom tetromino generation
 
-\- Horizontal movement and clockwise rotation
+- Horizontal movement and clockwise rotation
 
-\- Automatic falling mechanics
+- Automatic falling mechanics
 
-\- Soft drop and hard drop
+- Soft drop and hard drop
 
-\- Collision detection
+- Collision detection
 
-\- Single and multiple line clearing
+- Single and multiple line clearing
 
-\- Score and high score management
+- Score and high score management
 
-\- Cleared line counter
+- Cleared line counter
 
-\- Start, pause and resume functionality
+- Start, pause and resume functionality
 
-\- Game-over detection and restart
+- Game-over detection and restart
 
-\- Push-button debouncing
+- Push-button debouncing
 
 
 
-\### Game controls
+### Game controls
 
 
 
@@ -100,7 +100,7 @@ Development and testing were performed using the LandTiger emulator within Keil 
 
 
 
-\### Technologies
+### Technologies
 
 
 
@@ -132,7 +132,7 @@ Development and testing were performed using the LandTiger emulator within Keil 
 
 
 
-\### Project structure
+### Project structure
 
 
 
@@ -148,9 +148,9 @@ Development and testing were performed using the LandTiger emulator within Keil 
 
 &#x20;   │   │   ├── adc/
 
-&#x20;   │   │   ├── button\_EXINT/
+&#x20;   │   │   ├── button_EXINT/
 
-&#x20;   │   │   ├── CMSIS\_core/
+&#x20;   │   │   ├── CMSIS_core/
 
 &#x20;   │   │   ├── game/
 
@@ -170,9 +170,9 @@ Development and testing were performed using the LandTiger emulator within Keil 
 
 &#x20;   │   │   ├── shared.h
 
-&#x20;   │   │   ├── startup\_LPC17xx.s
+&#x20;   │   │   ├── startup_LPC17xx.s
 
-&#x20;   │   │   └── system\_LPC17xx.c
+&#x20;   │   │   └── system_LPC17xx.c
 
 &#x20;   │   ├── sample.uvoptx
 
@@ -182,7 +182,7 @@ Development and testing were performed using the LandTiger emulator within Keil 
 
 
 
-\### Software architecture
+### Software architecture
 
 
 
@@ -202,13 +202,13 @@ The application separates game logic, graphical rendering and peripheral managem
 
 | sprites.c | Graphical game elements |
 
-| input\_handler.c | Game input management |
+| input_handler.c | Game input management |
 
 | sample.c | Application entry point |
 
 | timer/ | Timer configuration and interrupt handling |
 
-| button\_EXINT/ | External push-button interrupts |
+| button_EXINT/ | External push-button interrupts |
 
 | joystick/ | Joystick management |
 
@@ -216,7 +216,7 @@ The application separates game logic, graphical rendering and peripheral managem
 
 
 
-\### Timer configuration
+### Timer configuration
 
 
 
@@ -264,11 +264,11 @@ The TIM0 scaling option in the LandTiger emulator is enabled to synchronize time
 
 
 
-\### Pseudorandom tetromino generation
+### Pseudorandom tetromino generation
 
 
 
-The pseudorandom number generator is initialized through the `init\_random\_seed()` function, using a value sampled from the ADC.
+The pseudorandom number generator is initialized through the `init_random_seed()` function, using a value sampled from the ADC.
 
 
 
@@ -280,7 +280,7 @@ It is not intended to provide cryptographically secure randomness.
 
 
 
-\### Debugging
+### Debugging
 
 
 
@@ -292,7 +292,7 @@ The following variables can be monitored using the Keil Watch window:
 
 |---|---|
 
-| down\_1, down\_2 | Push-button debouncing state |
+| down_1, down_2 | Push-button debouncing state |
 
 | pauseFlag | Game pause state |
 
@@ -308,45 +308,45 @@ The following variables can be monitored using the Keil Watch window:
 
 
 
-\### Getting started
+### Getting started
 
 
 
-\#### Requirements
+#### Requirements
 
 
 
-\- Keil µVision
+- Keil µVision
 
-\- Compatible ARM development toolchain
+- Compatible ARM development toolchain
 
-\- LPC1768 device support
+- LPC1768 device support
 
-\- LandTiger emulator
-
-
-
-\#### Build and run
+- LandTiger emulator
 
 
 
-1\. Clone or download the repository.
+#### Build and run
 
-2\. Open `ProgettoTetris/sample.uvprojx` in Keil µVision.
 
-3\. Select the `SW\_Debug` compilation target.
 
-4\. Build the project.
+1. Clone or download the repository.
 
-5\. Start a debug session.
+2. Open `ProgettoTetris/sample.uvprojx` in Keil µVision.
 
-6\. Open the LandTiger emulator peripheral window.
+3. Select the `SW_Debug` compilation target.
 
-7\. Open the emulator settings and enable \*\*Scale timers to emulator time\*\* for TIM0.
+4. Build the project.
 
-8\. Run the application.
+5. Start a debug session.
 
-9\. Press KEY1 to start playing.
+6. Open the LandTiger emulator peripheral window.
+
+7. Open the emulator settings and enable **Scale timers to emulator time** for TIM0.
+
+8. Run the application.
+
+9. Press KEY1 to start playing.
 
 
 
@@ -354,7 +354,7 @@ The original project was developed and tested using the emulator rather than the
 
 
 
-\### Project scope
+### Project scope
 
 
 
@@ -366,17 +366,17 @@ Advanced features from Extrapoint 2, including potentiometer-based speed adjustm
 
 
 
-\### Academic context and credits
+### Academic context and credits
 
 
 
-\- University: Politecnico di Torino
+- University: Politecnico di Torino
 
-\- Course: Computer Architectures
+- Course: Computer Architectures
 
-\- Academic year: 2025/2026
+- Academic year: 2025/2026
 
-\- Project type: Individual academic assignment
+- Project type: Individual academic assignment
 
 
 
@@ -392,7 +392,7 @@ The game-specific implementation represents the author's academic contribution.
 
 
 
-\### Use of AI
+### Use of AI
 
 
 
@@ -400,15 +400,15 @@ As declared in the original submission, ChatGPT was used as troubleshooting supp
 
 
 
-\---
+---
 
 
 
-\## Italiano
+## Italiano
 
 
 
-\### Panoramica
+### Panoramica
 
 
 
@@ -428,39 +428,39 @@ Lo sviluppo e il testing sono stati effettuati utilizzando l'emulatore LandTiger
 
 
 
-\### Funzionalità
+### Funzionalità
 
 
 
-\- Campo di gioco 20 × 10
+- Campo di gioco 20 × 10
 
-\- Sette tipologie di tetramini
+- Sette tipologie di tetramini
 
-\- Generazione pseudocasuale dei pezzi
+- Generazione pseudocasuale dei pezzi
 
-\- Movimento orizzontale e rotazione
+- Movimento orizzontale e rotazione
 
-\- Caduta automatica
+- Caduta automatica
 
-\- Soft drop e hard drop
+- Soft drop e hard drop
 
-\- Rilevamento delle collisioni
+- Rilevamento delle collisioni
 
-\- Eliminazione di righe singole e multiple
+- Eliminazione di righe singole e multiple
 
-\- Gestione del punteggio e del record
+- Gestione del punteggio e del record
 
-\- Conteggio delle righe eliminate
+- Conteggio delle righe eliminate
 
-\- Avvio, pausa e ripresa della partita
+- Avvio, pausa e ripresa della partita
 
-\- Gestione del game over e riavvio
+- Gestione del game over e riavvio
 
-\- Debouncing dei pulsanti
+- Debouncing dei pulsanti
 
 
 
-\### Controlli
+### Controlli
 
 
 
@@ -482,35 +482,35 @@ Lo sviluppo e il testing sono stati effettuati utilizzando l'emulatore LandTiger
 
 
 
-\### Tecnologie utilizzate
+### Tecnologie utilizzate
 
 
 
-\- Linguaggio C
+- Linguaggio C
 
-\- ARM Assembly
+- ARM Assembly
 
-\- ARM Cortex-M3
+- ARM Cortex-M3
 
-\- Microcontrollore NXP LPC1768
+- Microcontrollore NXP LPC1768
 
-\- Keil µVision
+- Keil µVision
 
-\- Emulatore LandTiger
+- Emulatore LandTiger
 
-\- CMSIS
+- CMSIS
 
-\- Display GLCD
+- Display GLCD
 
-\- ADC
+- ADC
 
-\- Timer hardware
+- Timer hardware
 
-\- Interrupt esterni
+- Interrupt esterni
 
 
 
-\### Architettura software
+### Architettura software
 
 
 
@@ -526,7 +526,7 @@ Le altre directory contengono i moduli dedicati alla configurazione e alla gesti
 
 
 
-\### Configurazione temporale
+### Configurazione temporale
 
 
 
@@ -550,15 +550,15 @@ Timer0 è configurato per generare interrupt periodici ogni 50 ms, secondo la co
 
 
 
-Nell'emulatore è abilitata l'opzione \*\*Scale timers to emulator time\*\* per TIM0, così da sincronizzare l'esecuzione del timer con il tempo dell'emulatore.
+Nell'emulatore è abilitata l'opzione **Scale timers to emulator time** per TIM0, così da sincronizzare l'esecuzione del timer con il tempo dell'emulatore.
 
 
 
-\### Generazione pseudocasuale
+### Generazione pseudocasuale
 
 
 
-La funzione `init\_random\_seed()` inizializza il generatore pseudocasuale mediante una lettura dell'ADC.
+La funzione `init_random_seed()` inizializza il generatore pseudocasuale mediante una lettura dell'ADC.
 
 
 
@@ -566,11 +566,11 @@ Questa scelta mira a ridurre la ripetitività delle sequenze di tetramini genera
 
 
 
-\### Debugging
+### Debugging
 
 
 
-Durante l'esecuzione è possibile monitorare le variabili `down\_1`, `down\_2`, `pauseFlag`, `gameOver`, `current`, `score`, `linesCleared` e `highScore` attraverso la finestra Watch di Keil.
+Durante l'esecuzione è possibile monitorare le variabili `down_1`, `down_2`, `pauseFlag`, `gameOver`, `current`, `score`, `linesCleared` e `highScore` attraverso la finestra Watch di Keil.
 
 
 
@@ -578,31 +578,31 @@ Questo permette di osservare il debouncing dei pulsanti, le transizioni di stato
 
 
 
-\### Compilazione ed esecuzione
+### Compilazione ed esecuzione
 
 
 
-1\. Clonare o scaricare il repository.
+1. Clonare o scaricare il repository.
 
-2\. Aprire `ProgettoTetris/sample.uvprojx` in Keil µVision.
+2. Aprire `ProgettoTetris/sample.uvprojx` in Keil µVision.
 
-3\. Selezionare il target `SW\_Debug`.
+3. Selezionare il target `SW_Debug`.
 
-4\. Compilare il progetto.
+4. Compilare il progetto.
 
-5\. Avviare una sessione di debug.
+5. Avviare una sessione di debug.
 
-6\. Aprire la finestra dell'emulatore LandTiger.
+6. Aprire la finestra dell'emulatore LandTiger.
 
-7\. Abilitare nelle impostazioni lo scaling temporale per TIM0.
+7. Abilitare nelle impostazioni lo scaling temporale per TIM0.
 
-8\. Avviare l'esecuzione.
+8. Avviare l'esecuzione.
 
-9\. Premere KEY1 per iniziare la partita.
+9. Premere KEY1 per iniziare la partita.
 
 
 
-\### Ambito del progetto
+### Ambito del progetto
 
 
 
@@ -614,17 +614,17 @@ Le funzionalità aggiuntive previste dall'Extrapoint 2, tra cui regolazione dell
 
 
 
-\### Contesto accademico e crediti
+### Contesto accademico e crediti
 
 
 
-\- Università: Politecnico di Torino
+- Università: Politecnico di Torino
 
-\- Corso: Architetture dei Sistemi di Elaborazione
+- Corso: Architetture dei Sistemi di Elaborazione
 
-\- Anno accademico: 2025/2026
+- Anno accademico: 2025/2026
 
-\- Tipologia: Progetto individuale
+- Tipologia: Progetto individuale
 
 
 
@@ -636,9 +636,10 @@ Le dichiarazioni di copyright dei componenti di terze parti sono mantenute nei r
 
 
 
-\### Utilizzo dell'intelligenza artificiale
+### Utilizzo dell'intelligenza artificiale
 
 
 
 Come dichiarato nella consegna originale, ChatGPT è stato utilizzato come supporto per la comprensione delle problematiche tecniche e l'individuazione di possibili soluzioni, con particolare attenzione alla giocabilità e all'ottimizzazione del codice.
+
 
