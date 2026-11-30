@@ -1,0 +1,13 @@
+# Original submission materials
+/extrapoint1.mp4
+/setup.pdf
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE settings
+.vscode/
+.idea/
+*.uvguix.*
