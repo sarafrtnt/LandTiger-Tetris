@@ -198,10 +198,6 @@ Third-party copyright notices are retained in the corresponding source files. AR
 
 The game-specific implementation represents the author's academic contribution.
 
-### Use of AI
-
-As declared in the original submission, ChatGPT was used as troubleshooting support to understand technical issues and identify possible solutions, with particular attention to gameplay and code optimization.
-
 ---
 
 ## Italiano
@@ -319,7 +315,3 @@ Le funzionalità aggiuntive previste dall'Extrapoint 2, tra cui regolazione dell
 Il progetto utilizza driver, codice di startup e librerie di supporto provenienti dal template didattico.
 
 Le dichiarazioni di copyright dei componenti di terze parti sono mantenute nei rispettivi file sorgente. I componenti CMSIS sono soggetti alle rispettive licenze.
-
-### Utilizzo dell'intelligenza artificiale
-
-Come dichiarato nella consegna originale, ChatGPT è stato utilizzato come supporto per la comprensione delle problematiche tecniche e l'individuazione di possibili soluzioni, con particolare attenzione alla giocabilità e all'ottimizzazione del codice.
