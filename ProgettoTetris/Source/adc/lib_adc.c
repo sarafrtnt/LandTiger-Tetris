@@ -17,6 +17,7 @@ void ADC_init (void) {
   LPC_ADC->ADINTEN     =  (1<< 8);      /* global enable interrupt            */
 
   NVIC_EnableIRQ(ADC_IRQn);             /* enable ADC Interrupt               */
+	NVIC_SetPriority(ADC_IRQn, 3);        // Potenziometro
 }
 
 void ADC_start_conversion (void) {
@@ -34,7 +35,7 @@ void init_random_seed(void) {
     // Generazione del seme pseudo-casuale combinando più sorgenti di entropia
     uint32_t seed =
         AD_current ^           // Valore corrente dell'ADC (rumore analogico)
-        (volume << 4) ^        // Volume shiftato: aggiunge variabilità basata su input utente
+        (AD_current << 4) ^        // Volume shiftato: aggiunge variabilità basata su input utente
         LPC_TIM0->TC ^         // Contatore corrente di Timer0: varia con il tempo di esecuzione
         LPC_GPIO1->FIOPIN;     // Stato corrente dei pin GPIO1: varia con l'ambiente e input esterni
 

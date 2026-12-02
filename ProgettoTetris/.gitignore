@@ -1,5 +1,7 @@
-.DS_Store
-DubigConfig/
-EventRecorderStub.scvd
-Listings/
+# Keil build output
 Objects/
+Listings/
+DebugConfig/
+
+# User-specific IDE settings
+*.uvguix.*

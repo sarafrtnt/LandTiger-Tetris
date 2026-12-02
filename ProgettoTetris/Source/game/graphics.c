@@ -8,13 +8,15 @@
 
 static Tetromino last_piece;
 static uint8_t last_field[FIELD_HEIGHT][FIELD_WIDTH];
+static uint8_t last_powerups[FIELD_HEIGHT][FIELD_WIDTH];
 static uint8_t first_render = 1;
-static uint16_t color_map[7] = {Cyan, Yellow, Magenta, Blue, Orange, Green, Red};
+static uint16_t color_map[8] = {Cyan, Yellow, Magenta, Blue, Orange, Green, Red, White};
 
 void LCD_Init_Tetris(void){
     LCD_Clear(Black);
     LCD_Draw_Grid();
     memset(last_field,0,sizeof(last_field));
+	  memset(last_powerups, 0, sizeof(last_powerups));
     first_render=1;
     last_piece.x=-4;
     last_piece.y=-4;
@@ -30,13 +32,59 @@ void LCD_Draw_Grid(void){
     LCD_DrawLine(FIELD_X_OFF-1,FIELD_Y_OFF-1,FIELD_X_OFF-1,FIELD_Y_OFF+ROWS*BLOCK_SIZE,White);
     LCD_DrawLine(FIELD_X_OFF+COLS*BLOCK_SIZE,FIELD_Y_OFF-1,FIELD_X_OFF+COLS*BLOCK_SIZE,FIELD_Y_OFF+ROWS*BLOCK_SIZE,White);
 }
-
+/*
 void draw_cell(int row,int col){
     uint16_t color=(field[row][col]!=0)?color_map[field[row][col]-1]:Black;
 	  int i, j;
     for(i=1;i<BLOCK_SIZE-1;i++)
         for(j=1;j<BLOCK_SIZE-1;j++)
             LCD_SetPoint(FIELD_X_OFF+col*BLOCK_SIZE+i,FIELD_Y_OFF+row*BLOCK_SIZE+j,color);
+}
+*/
+void draw_cell(int row, int col) {
+    uint8_t v = field[row][col];
+    uint16_t color = Black;
+    int i, j;
+
+    // 1. Pulizia Totale: coloriamo tutto l'ingombro di nero
+    // Questo garantisce che non rimangano scie o bordi vecchi
+    for (i = 0; i < BLOCK_SIZE; i++) {
+        for (j = 0; j < BLOCK_SIZE; j++) {
+            LCD_SetPoint(FIELD_X_OFF + col * BLOCK_SIZE + i,
+                         FIELD_Y_OFF + row * BLOCK_SIZE + j, Black);
+        }
+    }
+
+    // Se la cella è vuota, abbiamo finito
+    if (v == 0) return;
+
+    // 2. Colore interno
+    // Se è un powerup è bianco, altrimenti usa la mappa colori
+    if (powerups[row][col] != NONE) {
+        color = White;
+    } else {
+        color = color_map[v - 1];
+    }
+
+    // 3. Disegno interno (cornice di separazione)
+    // Partiamo da 1 e arriviamo a BLOCK_SIZE-1 per lasciare il bordo nero
+    for (i = 1; i < BLOCK_SIZE - 1; i++) {
+        for (j = 1; j < BLOCK_SIZE - 1; j++) {
+            LCD_SetPoint(FIELD_X_OFF + col * BLOCK_SIZE + i,
+                         FIELD_Y_OFF + row * BLOCK_SIZE + j, color);
+        }
+    }
+
+    // 4. Bordo Powerup (opzionale: disegnato sopra la cornice nera)
+    if (powerups[row][col] != NONE) {
+        uint16_t borderColor = (powerups[row][col] == CLEAR_BOTTOM) ? Red : Blue;
+        for (i = 0; i < BLOCK_SIZE; i++) {
+            LCD_SetPoint(FIELD_X_OFF + col * BLOCK_SIZE + i, FIELD_Y_OFF + row * BLOCK_SIZE, borderColor);
+            LCD_SetPoint(FIELD_X_OFF + col * BLOCK_SIZE + i, FIELD_Y_OFF + row * BLOCK_SIZE + BLOCK_SIZE - 1, borderColor);
+            LCD_SetPoint(FIELD_X_OFF + col * BLOCK_SIZE, FIELD_Y_OFF + row * BLOCK_SIZE + i, borderColor);
+            LCD_SetPoint(FIELD_X_OFF + col * BLOCK_SIZE + BLOCK_SIZE - 1, FIELD_Y_OFF + row * BLOCK_SIZE + i, borderColor);
+        }
+    }
 }
 
 void draw_piece(Tetromino piece,uint16_t color){
@@ -50,7 +98,7 @@ void draw_piece(Tetromino piece,uint16_t color){
                     LCD_Draw_Block(rr,cc,color);
             }
 }
-
+/*
 void tetris_render(void){
     if(first_render){
         LCD_Draw_Grid();
@@ -80,14 +128,57 @@ void tetris_render(void){
     last_piece=current;
     LCD_Refresh_Score(score,highScore,linesCleared);
 }
+*/
+void tetris_render(void){
+    int i, j, r, c;
 
-void LCD_Draw_Block(int row,int col,uint16_t color){
-	  int i, j;
-    for(i=1;i<BLOCK_SIZE-1;i++)
-        for(j=1;j<BLOCK_SIZE-1;j++)
-            LCD_SetPoint(FIELD_X_OFF+col*BLOCK_SIZE+i,FIELD_Y_OFF+row*BLOCK_SIZE+j,color);
+    if(first_render){
+        LCD_Draw_Grid();
+        memset(last_field, 0, sizeof(last_field));
+        memset(last_powerups, 0, sizeof(last_powerups));
+        first_render = 0;
+    }
+
+    // 1. CANCELLA IL PEZZO PRECEDENTE
+    // Ridisegniamo le celle del campo dove si trovava il pezzo prima di muoversi
+    for(i=0; i<4; i++){
+        for(j=0; j<4; j++){
+            if(tetrominos[last_piece.shape][last_piece.rotation][i][j]){
+                int rr = last_piece.y + i;
+                int cc = last_piece.x + j;
+                if(rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS){
+                    draw_cell(rr, cc);
+                }
+            }
+        }
+    }
+
+    // 2. AGGIORNA IL CAMPO (Solo le celle cambiate)
+    for(r=0; r<ROWS; r++){
+        for(c=0; c<COLS; c++){
+            // Controlliamo se è cambiato il colore (field) O il tipo di powerup
+            if(field[r][c] != last_field[r][c] || powerups[r][c] != last_powerups[r][c]){
+                draw_cell(r, c);
+                last_field[r][c] = field[r][c];
+                last_powerups[r][c] = powerups[r][c];
+            }
+        }
+    }
+
+    
+    draw_piece(current, color_map[current.shape]);
+    last_piece = current;
+    LCD_Refresh_Score(score, highScore, linesCleared);
 }
 
+
+
+void LCD_Draw_Block(int row, int col, uint16_t color){
+    int i, j;
+    for(i=1; i < BLOCK_SIZE; i++)
+        for(j=1; j < BLOCK_SIZE; j++)
+            LCD_SetPoint(FIELD_X_OFF + col * BLOCK_SIZE + i, FIELD_Y_OFF + row * BLOCK_SIZE + j, color);
+}
 void LCD_Refresh_Score(int score,int top,int lines){
     char buf[16];
     int x_text=FIELD_X_OFF+COLS*BLOCK_SIZE+20;

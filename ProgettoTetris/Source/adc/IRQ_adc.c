@@ -17,15 +17,24 @@
  *----------------------------------------------------------------------------*/
 
 unsigned short AD_current;   
-unsigned short AD_last = 0xFF;     /* Last converted value               */
-int volume;
+unsigned short AD_last = 0xFF;     
+
+volatile uint8_t gameSpeed;    // 1..5 squares/sec
+volatile uint8_t audioVolume;  // 0..7 DAC volume
 
 void ADC_IRQHandler(void) {
   	
   AD_current = ((LPC_ADC->ADGDR>>4) & 0xFFF);/* Read Conversion Result             */
   if(AD_current != AD_last){
 		/* i valori vanno da 0x000 a 0xFFF */
-		volume = AD_current*7/0xFFF;
+		
+		// VELOCITÀ GIOCO: 1..5
+    gameSpeed = 1 + (AD_current * 4) / 0xFFF;
+    if (gameSpeed > 5) gameSpeed = 5;
+		
+		// VOLUME AUDIO: 0..7
+    audioVolume = (AD_current * 7) / 0xFFF;
+		
 		AD_last = AD_current;
   }	
 }

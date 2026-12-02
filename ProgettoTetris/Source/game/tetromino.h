@@ -9,6 +9,7 @@ extern volatile uint8_t justSpawned;
 extern uint8_t currentSpawned;
 
 void spawnTetromino(void); 
+void spawnPowerup(void);
 void moveTetrominoDown(void); 
 void moveTetrominoLeft(void); 
 void moveTetrominoRight(void); 

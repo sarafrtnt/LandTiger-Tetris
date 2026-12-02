@@ -51,13 +51,20 @@ int main (void) {
 	joystick_init();
 	
 	
-	ADC_init();              
-  ADC_start_conversion();  
+	ADC_init();               
  
 
   pauseFlag = 1;       // start in pausa
 	gameOver = 0;
- 
+	init_RIT(0x004C4B40);									/* RIT Initialization 50 msec       */
+	enable_RIT();													/* enable RIT to count 50ms				 */	
+	
+	LPC_PINCON->PINSEL1 |= (1<<21);
+	LPC_PINCON->PINSEL1 &= ~(1<<20);
+	LPC_GPIO0->FIODIR |= (1<<26);
+	
+	
+	
   //Timer0: tick 50ms 
 	// Clock del periferico: PCLK = 25 MHz
   // Prescaler = 2499
@@ -71,7 +78,8 @@ int main (void) {
   init_timer(0, prescaler, 0, 3, match); // MR0, interrupt on match
   enable_timer(0);
 	
-	init_random_seed();
+	LPC_SC -> PCONP |= (1 << 22);  // TURN ON TIMER 2
+	LPC_SC -> PCONP |= (1 << 23);  // TURN ON TIMER 3	
 
 	
 	LPC_SC->PCON |= 0x1;									/* power-down	mode										*/
