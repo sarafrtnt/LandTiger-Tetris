@@ -37,6 +37,11 @@ Development and testing were performed using the LandTiger emulator within Keil 
 - Start, pause and resume functionality
 - Game-over detection and restart
 - Push-button debouncing
+- Potentiometer-controlled falling speed (1–5 squares per second)
+- Power-ups every five cleared lines: bottom-row clearing and temporary slowdown (15 seconds)
+- Random penalty row with seven occupied cells every ten cleared lines
+- Background music and game-event sound effects using the DAC
+- Potentiometer-controlled audio volume (8 levels)
 
 ### Game controls
 
@@ -61,7 +66,9 @@ Development and testing were performed using the LandTiger emulator within Keil 
 | LandTiger emulator | Peripheral and board simulation |
 | CMSIS | Cortex-M peripheral access |
 | GLCD | Graphical interface and game rendering |
-| ADC | Pseudorandom generator initialization |
+| ADC | Analog input, speed and volume control, pseudorandom seed |
+| DAC | Audio waveform output |
+| RIT | Periodic input handling and audio sequencing |
 | Hardware timers | Periodic game execution |
 | External interrupts | Push-button input handling |
 
@@ -70,7 +77,6 @@ Development and testing were performed using the LandTiger emulator within Keil 
 ```text
 LandTiger-Tetris/
 ├── ProgettoTetris/
-│   ├── DebugConfig/
 │   ├── RTE/
 │   ├── Source/
 │   │   ├── adc/
@@ -80,6 +86,7 @@ LandTiger-Tetris/
 │   │   ├── GLCD/
 │   │   ├── joystick/
 │   │   ├── led/
+│   │   ├── music/
 │   │   ├── RIT/
 │   │   ├── timer/
 │   │   ├── TouchPanel/
@@ -107,7 +114,9 @@ The application separates game logic, graphical rendering and peripheral managem
 | timer/ | Timer configuration and interrupt handling |
 | button_EXINT/ | External push-button interrupts |
 | joystick/ | Joystick management |
-| adc/ | Analog-to-digital conversion |
+| adc/ | Analog input and game speed / audio volume control |
+| RIT/ | Periodic input handling and audio sequencing |
+| music/ | Note definitions, melody and playback functions |
 
 ### Timer configuration
 
@@ -134,6 +143,10 @@ Interrupt period = 500 × 0.1 ms
 
 The TIM0 scaling option in the LandTiger emulator is enabled to synchronize timer execution with emulator time.
 
+### Audio and game timing
+
+Timer0 provides the nominal 50 ms game tick. Timer1 drives sinusoidal DAC output, while Timer2 controls note duration. The RIT interrupt coordinates input polling and audio sequencing. The ADC maps the potentiometer reading to both game speed and audio volume.
+
 ### Pseudorandom tetromino generation
 
 The pseudorandom number generator is initialized through the `init_random_seed()` function, using a value sampled from the ADC.
@@ -155,6 +168,9 @@ The following variables can be monitored using the Keil Watch window:
 | score | Current score |
 | linesCleared | Number of cleared lines |
 | highScore | Highest score |
+| gameSpeed | Falling speed |
+| audioVolume | Audio volume level |
+| slowDownTimer | Remaining slowdown ticks |
 
 ### Getting started
 
@@ -181,9 +197,9 @@ The original project was developed and tested using the emulator rather than the
 
 ### Project scope
 
-This repository preserves the first academic submission (Extrapoint 1), focusing on the core Tetris gameplay and embedded programming.
+This repository contains the complete final academic project, integrating core gameplay, advanced game mechanics and audio with microcontroller peripheral management.
 
-Advanced features from Extrapoint 2, including potentiometer-based speed adjustment, power-ups, random malus lines and audio playback, are outside the scope of this version.
+The application was launched in the LandTiger emulator and basic gameplay, scoring and game-over display were observed on December 2, 2026. Individual power-up and audio behavior has not been independently revalidated in this session.
 
 ### Academic context and credits
 
@@ -227,6 +243,11 @@ Lo sviluppo e il testing sono stati effettuati utilizzando l'emulatore LandTiger
 - Avvio, pausa e ripresa della partita
 - Gestione del game over e riavvio
 - Debouncing dei pulsanti
+- Velocità di caduta regolabile tramite potenziometro (1–5 caselle al secondo)
+- Power-up ogni cinque righe eliminate: eliminazione di righe inferiori e rallentamento temporaneo (15 secondi)
+- Riga di malus casuale con sette celle occupate ogni dieci righe eliminate
+- Musica di sottofondo ed effetti sonori tramite DAC
+- Volume audio regolabile tramite potenziometro (8 livelli)
 
 ### Controlli
 
@@ -249,7 +270,8 @@ Lo sviluppo e il testing sono stati effettuati utilizzando l'emulatore LandTiger
 - Emulatore LandTiger
 - CMSIS
 - Display GLCD
-- ADC
+- ADC e DAC
+- Repetitive Interrupt Timer (RIT)
 - Timer hardware
 - Interrupt esterni
 
@@ -260,6 +282,8 @@ Il progetto separa la logica di gioco, la rappresentazione grafica e la gestione
 La directory `Source/game/` contiene i sorgenti relativi al campo di gioco, ai tetramini, al rendering grafico e alla gestione degli input.
 
 Le altre directory contengono i moduli dedicati alla configurazione e alla gestione delle periferiche del microcontrollore.
+
+Il modulo `Source/music/` contiene le definizioni delle note, la melodia e le funzioni di riproduzione. I moduli `adc/`, `timer/` e `RIT/` coordinano gli ingressi analogici, la temporizzazione e l’audio.
 
 ### Configurazione temporale
 
@@ -274,6 +298,10 @@ Timer0 è configurato per generare interrupt periodici ogni 50 ms, secondo la co
 | Periodo di interrupt configurato | 50 ms |
 
 Nell'emulatore è abilitata l'opzione **Scale timers to emulator time** per TIM0, così da sincronizzare l'esecuzione del timer con il tempo dell'emulatore.
+
+### Audio e temporizzazione
+
+Timer0 fornisce il tick nominale di gioco di 50 ms. Timer1 gestisce l’uscita sinusoidale del DAC, mentre Timer2 controlla la durata delle note. L’interrupt RIT coordina il polling degli input e la sequenza audio. L’ADC associa la lettura del potenziometro sia alla velocità di gioco sia al volume.
 
 ### Generazione pseudocasuale
 
@@ -301,9 +329,9 @@ Questo permette di osservare il debouncing dei pulsanti, le transizioni di stato
 
 ### Ambito del progetto
 
-Il repository conserva la versione relativa alla prima consegna accademica (Extrapoint 1).
+Il repository contiene il progetto accademico completo, integrando la logica di gioco, le meccaniche avanzate e l’audio con la gestione delle periferiche del microcontrollore.
 
-Le funzionalità aggiuntive previste dall'Extrapoint 2, tra cui regolazione della velocità mediante potenziometro, power-up, malus e riproduzione musicale, non rientrano nell'ambito di questa versione.
+Il 2 dicembre 2026 è stato verificato l’avvio nell’emulatore LandTiger, osservando il gameplay di base, il punteggio e la schermata di game over. Il comportamento dei singoli power-up e dell’audio non è stato verificato separatamente in questa sessione.
 
 ### Contesto accademico e crediti
 
